@@ -10,11 +10,6 @@ corruption but lose the object. Subtracting their mean embedding from the image 
 caused by the corruption. Panda only changes the forward pass, so it can be combined with most test-time adaptation (TTA)
 methods, at less than 10% extra running time.
 
-## Log
-
-- 2025/12/14: Core code of Panda
-- 2026/12/29: Datasets, configs, scripts, and embedding caching
-
 ## Key packages
 
 ```
