@@ -70,7 +70,7 @@ def cache_test(datasets, tta_model, args):
                                 pin_memory=True)
         num_correct, num_total = 0, 0
         for image, cached_feat, label in tqdm(dataloader):
-            image, cached_feat, label = image.to(args.device), cached_feat.to(args.device), label.to(args.device)
+            image, cached_feat, label = image.to(args.device), cached_feat.to(args.device, args.dtype), label.to(args.device)
             # print(image.shape, label.shape)
             logits = tta_model(image, cached_feat)
 
@@ -136,7 +136,7 @@ def mixture_cache_test(datasets, tta_model, args):
                             pin_memory=True)
 
     for image, cached_feat, label, domain_idx, sample_idx in tqdm(dataloader):
-        image, cached_feat, label = image.to(args.device), cached_feat.to(args.device), label.to(args.device)
+        image, cached_feat, label = image.to(args.device), cached_feat.to(args.device, args.dtype), label.to(args.device)
         # print(image.shape, label.shape)
         logits = tta_model(image, cached_feat)
 
@@ -260,6 +260,9 @@ def args_parser():
 
     parser.add_argument('--config', type=str, default='../cfg')
 
+    parser.add_argument('--style', type=str, default=None, choices=['default', 'Panda'],
+                        help='override "style" in the config: "default" for the baseline, "Panda" for baseline + Panda')
+
     parser.add_argument('--save_to', type=str, default='../log/default.csv')
 
     args = parser.parse_args()
@@ -293,6 +296,9 @@ def args_parser():
 
     if not found_yaml:
         args.config = {}
+
+    if args.style is not None:
+        args.config['style'] = args.style
 
     return args
 

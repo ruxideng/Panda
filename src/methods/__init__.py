@@ -1,5 +1,4 @@
 from .CLIP import CLIP
-from .TestImageFeat import TestImageFeat
 from .BAT import BAT
 
 from .DeYO import DeYO

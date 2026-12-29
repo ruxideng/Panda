@@ -1,0 +1,5 @@
+style: Panda  # options: default, Panda
+beta: 0.5  # offset ratio
+patch_size: 32
+
+selection_p: 0.1

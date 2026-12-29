@@ -1,0 +1,8 @@
+style: Panda  # options: default, Panda
+beta: 0.7  # offset ratio
+Panda:
+  patch_size: 32
+
+lr: 0.05
+e_margin_multiplier: 0.4
+reset_constant_em: 0.2

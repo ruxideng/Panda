@@ -1,0 +1,10 @@
+style: Panda  # options: default, Panda
+beta: 0.3  # offset ratio
+Panda:
+  patch_size: 32
+
+positive:
+  enabled: true
+  shot_capacity: 50
+  alpha: 0.3
+  beta: 5.5

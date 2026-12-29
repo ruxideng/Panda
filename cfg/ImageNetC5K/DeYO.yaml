@@ -1,0 +1,22 @@
+style: Panda  # options: default, Panda
+beta: 0.3  # offset ratio
+Panda:
+  patch_size: 32
+
+lr: 0.001
+e_margin_multiplier: 0.4
+deyo_margin: 2.0
+reset_constant_em: 0.1
+steps: 1
+
+filter_ent: true
+filter_plpd: true
+plpd_threshold: 0.0
+reweight_ent: 1.0
+reweight_plpd: 1.0
+
+aug_type: patch  # options: none, occ, patch, pixel
+patch_len: 4
+occlusion_size: 32
+row_start: 0
+column_start: 0

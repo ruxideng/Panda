@@ -1,0 +1,9 @@
+style: Panda  # options: default, Panda
+beta: 0.4  # offset ratio
+patch_size: 32
+
+lr: 0.001
+n_ctx: 4
+ctx_init: "a photo of a"
+csc: false
+selection_p: 0.1

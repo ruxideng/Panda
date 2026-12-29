@@ -31,12 +31,14 @@ def batch_hedge_v6_images(batch, patch_size=32):
 
         idx_img = torch.randint(0, B, (num_ph * num_pw,), device=batch.device)
         mask = idx_img == base_idx
-        while mask.any():
+        while B > 1 and mask.any():
             idx_img[mask] = torch.randint(
                 0, B, (mask.sum().item(),), device=batch.device
             )
             mask = idx_img == base_idx
         patch_idx = torch.arange(num_ph * num_pw, device=batch.device)
+        if B == 1:  # no other image to sample from, shuffle the patches within the image
+            patch_idx = patch_idx[torch.randperm(num_ph * num_pw, device=batch.device)]
         new_patches = patches[idx_img, patch_idx]  # (num_patches, C, p, p)
 
         # Reconstruct shuffled region
